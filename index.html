@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrossX — Cross-Exchange Arbitrage Monitor</title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#0d1524;--line:#22314a;--text:#edf3ff;--muted:#91a2bd;--green:#25d69a;--red:#ff647c;--blue:#76a9ff;--amber:#ffc66d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#182b4c 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1320px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:#080d18eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#53e0b0,#4f8cff);display:grid;place-items:center;color:#07101b;font-weight:900}
+nav{display:flex;gap:24px;color:var(--muted);font-size:14px}nav a:hover{color:white}.status{font-size:12px;color:var(--green);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;box-shadow:0 0 10px currentColor}
+.hero{padding:58px 0 30px;display:grid;grid-template-columns:1.35fr .65fr;gap:26px;align-items:center}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}h1{font-size:clamp(36px,5vw,62px);line-height:1.02;letter-spacing:-2.5px;margin:13px 0 16px}.grad{background:linear-gradient(90deg,#53e0b0,#7daaff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:680px;margin:0 0 22px;font-size:16px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#16233a;color:var(--text);padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#31d6a0,#69a5ff);border:0;color:#07111d}.hero-card,.panel,.metric{background:linear-gradient(145deg,#152139,#0e1728);border:1px solid var(--line);border-radius:17px}.hero-card{padding:22px}.hero-card h3{margin:0 0 14px;font-size:14px;color:var(--muted)}.big-number{font-size:36px;font-weight:800;letter-spacing:-1px}.sub{color:var(--muted);font-size:12px}.minirow{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0 26px}.metric{padding:17px}.metric .k{color:var(--muted);font-size:12px}.metric .v{font-size:25px;font-weight:800;margin-top:5px}.section{padding:25px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:16px}.section-head h2{margin:0;font-size:24px;letter-spacing:-.6px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.panel{padding:18px;margin-bottom:16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field,select{background:#091323;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px 12px;outline:none}.field{min-width:180px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px;padding:13px 12px;border-bottom:1px solid var(--line)}td{padding:14px 12px;border-bottom:1px solid #1b2940;font-size:13px}tr:last-child td{border-bottom:0}.coin{font-weight:800}.muted{color:var(--muted)}.positive{color:var(--green);font-weight:800}.negative{color:var(--red)}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 9px;font-size:11px;font-weight:800;background:#19372f;color:var(--green)}.pill.warn{background:#3a2c18;color:var(--amber)}.pill.off{background:#3b1e2a;color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.exchange{padding:18px}.exchange-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.exchange-name{font-weight:800;font-size:17px}.exchange-mark{width:32px;height:32px;border-radius:9px;background:#1d2d49;display:grid;place-items:center;font-weight:900}.network{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:13px}.network small{display:block;color:var(--muted);font-size:11px}.note{color:var(--muted);font-size:12px;margin-top:12px;line-height:1.6}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{padding:18px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}.step b{display:block;margin:8px 0}.step p{color:var(--muted);font-size:13px;margin:0}.num{width:27px;height:27px;border-radius:8px;background:#1c3550;color:#8fc5ff;display:grid;place-items:center;font-weight:800}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:25px 0 40px;color:var(--muted);font-size:12px}.disclaimer{border:1px solid #594528;background:#2b2215;color:#f4cd8a;border-radius:12px;padding:13px 15px;font-size:12px;margin-top:18px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.cards,.steps{grid-template-columns:1fr}nav{display:none}}
+@media(max-width:460px){.wrap{padding:0 14px}.metrics{gap:8px}.metric{padding:13px}.metric .v{font-size:21px}.hero{padding-top:38px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#"><span class="logo">X</span> CrossX</a>
+ <nav><a href="#opportunities">Opportunities</a><a href="#how">How it works</a></nav>
+ <div class="status"><span class="dot"></span><span id="connection">Connecting to public markets…</span></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div><div class="eyebrow">Cross-exchange market intelligence</div>
+ <h1>Spot the spread.<br><span class="grad">Check the route.</span></h1>
+ <p>Monitor executable top-of-book prices across Binance, Bitget and MEXC, estimate net returns with your own cost inputs, and estimate net returns before making a manual trade.</p>
+ <div class="hero-actions"><a class="btn primary" href="#opportunities">Explore opportunities</a><a class="btn" href="#calculator">Calculate net profit</a></div>
+ </div>
+ <div class="hero-card"><h3>MARKET SCAN · PUBLIC TICKER DATA</h3><div class="big-number" id="topSpread">—</div><div class="sub">Best observed gross spread across tracked pairs</div><div class="minirow"><span class="muted">Tracked exchanges</span><b>3</b></div><div class="minirow"><span class="muted">Tracked markets</span><b id="tracked">—</b></div><div class="minirow"><span class="muted">Last refresh</span><b id="lastUpdate">Waiting…</b></div></div>
+</section>
+<section class="metrics">
+ <div class="metric"><div class="k">Potential opportunities</div><div class="v" id="oppCount">—</div><div class="sub">Before fees and transfer costs</div></div>
+ <div class="metric"><div class="k">Best gross spread</div><div class="v positive" id="bestGross">—</div><div class="sub">Buy low / sell high</div></div>
+ <div class="metric"><div class="k">Exchanges responding</div><div class="v" id="exchangeCount">— / 3</div><div class="sub">Public ticker endpoints</div></div>
+ <div class="metric"><div class="k">Scanner mode</div><div class="v" style="font-size:18px">Manual</div><div class="sub">No trades or withdrawals executed</div></div>
+</section>
+<section class="section" id="opportunities">
+ <div class="section-head"><div><h2>Live arbitrage opportunities</h2><p>Compares best ask (buy) against best bid (sell) from public order-book ticker endpoints. Click a row to estimate net profit.</p></div><button class="btn" id="refresh">↻ Refresh prices</button></div>
+ <div class="panel">
+  <div class="toolbar"><input class="field" id="search" placeholder="Search pair (e.g. BTC)"><select id="minSpread"><option value="0">All spreads</option><option value=".1">Above 0.10%</option><option value=".3">Above 0.30%</option><option value=".5">Above 0.50%</option><option value="1">Above 1.00%</option></select><span class="sub" id="scanStatus">Loading exchange prices…</span></div>
+  <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Pair</th><th>Buy exchange</th><th>Buy ask</th><th>Sell exchange</th><th>Sell bid</th><th>Gross spread</th><th>Indicative P/L*</th></tr></thead><tbody id="opRows"><tr><td colspan="7" class="muted">Fetching live public prices…</td></tr></tbody></table></div>
+  <div class="note">*Top-of-book prices and quantities are indicative only; they do not represent full order-book depth or guarantee fills. Use the net profit calculator below and enter your actual fee tier, withdrawal fee and slippage estimate. Prices may be delayed or unavailable due to exchange/API restrictions.</div>
+ </div>
+</section>
+<section class="section" id="calculator">
+ <div class="section-head"><div><h2>Net profit calculator</h2><p>Enter your trade size and route costs. Values are estimates, not guaranteed execution prices.</p></div></div>
+ <div class="panel">
+  <div class="toolbar">
+   <label class="sub">Trade size (USDT)<br><input class="field" id="tradeSize" type="number" min="1" value="1000"></label>
+   <label class="sub">Trading fee per side (%)<br><input class="field" id="tradeFee" type="number" min="0" step="0.01" value="0.10"></label>
+   <label class="sub">Withdrawal fee (USDT)<br><input class="field" id="withdrawFee" type="number" min="0" step="0.01" value="1"></label>
+   <label class="sub">Slippage reserve (%)<br><input class="field" id="slippage" type="number" min="0" step="0.01" value="0.10"></label>
+  </div>
+  <div class="minirow"><span class="muted">Selected opportunity</span><b id="calcPair">Select a row below</b></div>
+  <div class="minirow"><span class="muted">Estimated net profit</span><b id="calcNet">—</b></div>
+  <div class="note">The withdrawal fee is a user-entered estimate for the selected transfer route. The calculator currently assumes one withdrawal and does not automatically know your account fee tier, network fee, tax, or actual fill price.</div>
+ </div>
+</section>
+<section class="section" id="how">
+ <div class="section-head"><div><h2>How to use CrossX</h2><p>A safer manual workflow for cross-exchange spot monitoring.</p></div></div>
+ <div class="steps"><div class="step"><div class="num">1</div><b>Find a price gap</b><p>Compare the best available prices for the same trading pair on each exchange.</p></div><div class="step"><div class="num">2</div><b>Validate the route</b><p>Check order-book depth, fees, token contract, deposit status, withdrawal status and transfer cost on both venues.</p></div><div class="step"><div class="num">3</div><b>Decide manually</b><p>Only act when the estimated net edge remains positive after all costs and execution risks.</p></div></div>
+</section>
+</main>
+<footer><div class="wrap">CrossX · Independent cross-exchange spot-monitoring prototype · Not affiliated with Binance, Bitget or MEXC.<br>Market data is informational only. No account connection, order placement, liquidation action or fund transfer is performed.</div></footer>
+<script>
+const EXCHANGES=['Binance','Bitget','MEXC'];
+const PAIRS=['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT','DOGEUSDT','ADAUSDT','TRXUSDT','LTCUSDT','LINKUSDT','AVAXUSDT','DOTUSDT','TONUSDT','NEARUSDT','APTUSDT','SUIUSDT'];
+const FEE_PER_SIDE=0.001;
+let market={Binance:{},Bitget:{},MEXC:{}},available={Binance:false,Bitget:false,MEXC:false},rows=[],selected=null;
+const fmt=n=>Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:6});
+async function fetchJSON(url){const c=new AbortController();const t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+async function loadBinance(){const d=await fetchJSON('https://api.binance.com/api/v3/ticker/bookTicker');const wanted=new Set(PAIRS);for(const x of d)if(wanted.has(x.symbol))market.Binance[x.symbol]={bid:+x.bidPrice,ask:+x.askPrice,bidQty:+x.bidQty,askQty:+x.askQty};available.Binance=true}
+async function loadBitget(){const d=await fetchJSON('https://api.bitget.com/api/v2/spot/market/tickers');for(const x of (d.data||[]))if(PAIRS.includes(x.symbol))market.Bitget[x.symbol]={bid:+x.bidPr,ask:+x.askPr,bidQty:+x.bidSz,askQty:+x.askSz};available.Bitget=true}
+async function loadMexc(){const d=await fetchJSON('https://api.mexc.com/api/v3/ticker/bookTicker');const wanted=new Set(PAIRS);for(const x of d)if(wanted.has(x.symbol))market.MEXC[x.symbol]={bid:+x.bidPrice,ask:+x.askPrice,bidQty:+x.bidQty,askQty:+x.askQty};available.MEXC=true}
+function buildRows(){rows=[];for(const pair of PAIRS){const vals=EXCHANGES.filter(e=>market[e][pair]&&market[e][pair].bid>0&&market[e][pair].ask>0).map(e=>({e,...market[e][pair]}));if(vals.length<2)continue;const buy=[...vals].sort((a,b)=>a.ask-b.ask)[0],sell=[...vals].sort((a,b)=>b.bid-a.bid)[0];if(sell.bid<=buy.ask)continue;const spread=(sell.bid/buy.ask-1)*100;rows.push({pair,buy:buy.e,bp:buy.ask,bq:buy.askQty,sell:sell.e,sp:sell.bid,sq:sell.bidQty,spread,net:spread-0.20})}rows.sort((a,b)=>b.spread-a.spread)}
+function render(){const q=document.getElementById('search').value.toUpperCase().replace('/','');const min=+document.getElementById('minSpread').value;const filtered=rows.filter(r=>(r.pair.includes(q)||r.pair.replace('USDT','/USDT').includes(q))&&r.spread>=min);document.getElementById('opRows').innerHTML=filtered.length?filtered.map(r=>`<tr data-pair="${r.pair}" style="cursor:pointer"><td class="coin">${r.pair.replace('USDT','/USDT')}</td><td>${r.buy}</td><td>${fmt(r.bp)}</td><td>${r.sell}</td><td>${fmt(r.sp)}</td><td class="positive">${r.spread.toFixed(3)}%</td><td class="${r.net>=0?'positive':'negative'}">${r.net>=0?'+':''}${r.net.toFixed(3)}% gross less sample fees</td></tr>`).join(''):`<tr><td colspan="7" class="muted">No matching pair data. Try refresh or lower the spread filter.</td></tr>`;
+const best=rows[0];document.getElementById('topSpread').textContent=best?best.spread.toFixed(3)+'%':'—';document.getElementById('bestGross').textContent=best?best.spread.toFixed(3)+'%':'—';document.getElementById('oppCount').textContent=rows.filter(r=>r.spread>0).length;document.getElementById('tracked').textContent=rows.length+' pairs';document.getElementById('exchangeCount').textContent=Object.values(available).filter(Boolean).length+' / 3';document.getElementById('lastUpdate').textContent=new Date().toLocaleTimeString();document.getElementById('scanStatus').textContent=`${rows.length} pairs compared · ${filtered.length} shown`}
+async function refresh(){document.getElementById('scanStatus').textContent='Refreshing public prices…';document.getElementById('connection').textContent='Updating…';for(const e of EXCHANGES){available[e]=false;market[e]={}}const tasks=[loadBinance(),loadBitget(),loadMexc()];await Promise.allSettled(tasks);buildRows();render();const count=Object.values(available).filter(Boolean).length;document.getElementById('connection').textContent=count===3?'Public markets connected':count+' exchange feed(s) responding';document.getElementById('connection').style.color=count?'var(--green)':'var(--amber)';if(!count)document.getElementById('scanStatus').textContent='Could not reach public APIs from this browser. A server-side data proxy may be required.'}
+function updateCalculator(){if(!selected)return;const size=Math.max(0,+document.getElementById('tradeSize').value||0),fee=Math.max(0,+document.getElementById('tradeFee').value||0)/100,withdraw=Math.max(0,+document.getElementById('withdrawFee').value||0),slip=Math.max(0,+document.getElementById('slippage').value||0)/100;const gross=size*(selected.sp/selected.bp-1);const trading=size*fee+(size+gross)*fee;const slipCost=size*slip;const net=gross-trading-slipCost-withdraw;document.getElementById('calcPair').textContent=selected.pair+' · Buy '+selected.buy+' / Sell '+selected.sell;const out=document.getElementById('calcNet');out.textContent=(net>=0?'+':'')+net.toFixed(4)+' USDT';out.className=net>=0?'positive':'negative'}
+document.getElementById('opRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-pair]');if(!tr)return;selected=rows.find(r=>r.pair===tr.dataset.pair)||null;updateCalculator();document.getElementById('calculator').scrollIntoView({behavior:'smooth'})});
+['tradeSize','tradeFee','withdrawFee','slippage'].forEach(id=>document.getElementById(id).addEventListener('input',updateCalculator));
+document.getElementById('refresh').addEventListener('click',refresh);document.getElementById('search').addEventListener('input',render);document.getElementById('minSpread').addEventListener('change',render);refresh();setInterval(refresh,30000);
+</script>
+</body></html>
